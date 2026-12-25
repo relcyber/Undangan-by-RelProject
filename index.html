@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Open House Kenduri Sko - Desa Koto Agung, Jujun</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #5c1414;
+        --secondary: #8c2323;
+        --gold: #d4af37;
+        --gold-light: #f3e5ab;
+        --dark-green: #1b382b;
+        --cream: #fbf5e6;
+        --text-dark: #2c251e;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #121212;
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      #welcomeScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        /* === GANTI NAMA GAMBAR DI BAWAH INI JIKA BEDA === */
+        background:
+          linear-gradient(rgba(30, 8, 8, 0.92), rgba(15, 5, 5, 0.95)),
+          url("undangan-kenduri-sko.jpg") no-repeat center center/cover;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+        transition: opacity 0.8s ease;
+      }
+
+      #welcomeScreen h2 {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 26px;
+        color: var(--gold);
+        margin-bottom: 5px;
+        letter-spacing: 2px;
+      }
+
+      #welcomeScreen h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        color: #fff;
+        margin-bottom: 15px;
+      }
+
+      .btn-open-invitation {
+        background: linear-gradient(135deg, var(--gold), #b3861d);
+        color: #1a0505;
+        border: none;
+        padding: 14px 30px;
+        font-size: 15px;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.2s;
+      }
+
+      .btn-open-invitation:hover {
+        transform: scale(1.05);
+      }
+
+      .wrapper {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--cream);
+        min-height: 100vh;
+        position: relative;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        border-left: 2px solid var(--gold);
+        border-right: 2px solid var(--gold);
+        padding-bottom: 30px;
+      }
+
+      .cover-container {
+        position: relative;
+        text-align: center;
+        width: 100%;
+      }
+
+      .invitation-poster {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-bottom: 4px solid var(--gold);
+      }
+
+      .local-greeting-banner {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--gold-light);
+        text-align: center;
+        padding: 12px;
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        font-style: italic;
+        border-bottom: 2px solid var(--gold);
+        letter-spacing: 1px;
+      }
+
+      .music-player-card {
+        background: #222;
+        color: #fff;
+        margin: 15px;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .music-thumb {
+        width: 55px;
+        height: 55px;
+        border-radius: 8px;
+        background: #333;
+        border: 1px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .music-info {
+        flex-grow: 1;
+      }
+
+      .music-info h4 {
+        font-size: 13px;
+        color: var(--gold-light);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .music-info p {
+        font-size: 11px;
+        color: #ccc;
+        margin: 2px 0 0 0;
+      }
+
+      .music-play-btn {
+        background: var(--gold);
+        border: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        color: #1a0505;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .countdown-section {
+        padding: 20px 15px;
+        background: #fff;
+        margin: 15px;
+        border-radius: 12px;
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+      }
+
+      .countdown-title {
+        font-size: 13px;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--primary);
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+      }
+
+      .countdown-container {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .countdown-box {
+        background: var(--primary);
+        color: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        flex: 1;
+        text-align: center;
+        border: 1px solid var(--gold);
+      }
+
+      .countdown-num {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--gold-light);
+      }
+
+      .countdown-label {
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+
+      .card-info {
+        background: #fff;
+        margin: 15px;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+      }
+
+      .event-title {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        color: var(--primary);
+        margin-bottom: 15px;
+        border-bottom: 1px solid var(--gold-light);
+        padding-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .info-item {
+        margin-bottom: 15px;
+      }
+
+      .info-item i {
+        color: var(--gold);
+        font-size: 20px;
+        margin-bottom: 5px;
+      }
+
+      .info-item h4 {
+        font-size: 11px;
+        color: #777;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .info-item p {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      .btn-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #fff;
+        text-decoration: none;
+        text-align: center;
+        padding: 14px;
+        margin: 15px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 14px;
+        border: 1px solid var(--gold);
+        box-shadow: 0 4px 10px rgba(140, 35, 35, 0.3);
+        transition: 0.3s;
+      }
+
+      .btn-action:hover {
+        transform: scale(1.02);
+      }
+
+      .rsvp-form {
+        background: var(--primary);
+        color: #fff;
+        margin: 15px;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--gold);
+      }
+
+      .rsvp-form h3 {
+        font-family: "Playfair Display", serif;
+        text-align: center;
+        margin-bottom: 15px;
+        color: var(--gold-light);
+      }
+
+      .form-group {
+        margin-bottom: 12px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 11px;
+        margin-bottom: 5px;
+        color: var(--gold-light);
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid var(--gold);
+        background: #fff;
+        color: var(--text-dark);
+        font-family: inherit;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: var(--gold);
+        color: var(--primary);
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-transform: uppercase;
+        font-size: 13px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px 15px;
+        font-size: 11px;
+        color: #777;
+        background: #f0e6cf;
+        border-top: 1px solid var(--gold);
+      }
+
+      .floating-music-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--primary);
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="welcomeScreen">
+      <p style="font-size: 13px; letter-spacing: 2px; color: var(--gold-light)">
+        KENDURI SKO
+      </p>
+      <h2>DESA KOTO AGUNG, JUJUN</h2>
+      <h1>Undangan Open House</h1>
+      <p style="font-size: 14px; margin-bottom: 25px; font-style: italic">
+        “Mai kumiah kamai”
+      </p>
+
+      <button class="btn-open-invitation" onclick="openInvitation()">
+        <i class="fa-solid fa-envelope-open"></i> Buka Undangan & Putar Musik
+      </button>
+    </div>
+
+    <!-- === TAG 1: GANTI "kerinci.mp3" DENGAN NAMA FILE LAGU KAMU === -->
+    <audio
+      id="bgMusic"
+      src="Bahan/Kerinci - D'Cinnamons.mp3"
+      loop
+      preload="auto"
+    ></audio>
+
+    <div class="wrapper">
+      <div class="cover-container">
+        <!-- === TAG 2: GANTI "undangan-kenduri-sko.jpg" DENGAN NAMA FILE GAMBAR KAMU === -->
+        <img
+          class="invitation-poster"
+          src="Bahan/gambar 1.webp"
+          alt="Pasangan Adat Kerinci"
+        />
+      </div>
+
+      <div class="local-greeting-banner">“Mai kumiah kamai”</div>
+
+      <div class="music-player-card">
+        <div class="music-thumb">
+          <i
+            class="fa-solid fa-compact-disc"
+            style="font-size: 28px; color: var(--gold)"
+            id="discIcon"
+          ></i>
+        </div>
+        <div class="music-info">
+          <h4><i class="fa-solid fa-music"></i> Kerinci</h4>
+          <p>D'Cinnamons — Album Home</p>
+        </div>
+        <button class="music-play-btn" onclick="toggleMusic()">
+          <i class="fa-solid fa-play" id="playIcon"></i>
+        </button>
+      </div>
+
+      <div class="countdown-section">
+        <div class="countdown-title">Hitung Mundur Acara</div>
+        <div class="countdown-container">
+          <div class="countdown-box">
+            <div class="countdown-num" id="days">00</div>
+            <div class="countdown-label">Hari</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-num" id="hours">00</div>
+            <div class="countdown-label">Jam</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-num" id="minutes">00</div>
+            <div class="countdown-label">Menit</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-num" id="seconds">00</div>
+            <div class="countdown-label">Detik</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="event-title">PELAKSANAAN ACARA</div>
+
+        <div class="info-item">
+          <i class="fa-regular fa-calendar-days"></i>
+          <h4>Hari / Tanggal</h4>
+          <p>Sabtu, 26 Desember 2026</p>
+        </div>
+
+        <div class="info-item">
+          <i class="fa-regular fa-clock"></i>
+          <h4>Waktu</h4>
+          <p>Mulai Jam 10.00 WIB s/d Selesai</p>
+        </div>
+
+        <div class="info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <h4>Tempat</h4>
+          <p>Desa Koto Agung, Jujun</p>
+          <p style="font-size: 12px; color: #666">
+            Kecamatan Keliling Danau, Kabupaten Kerinci
+          </p>
+        </div>
+
+        <div class="info-item">
+          <i class="fa-solid fa-users"></i>
+          <h4>Acara</h4>
+          <p>Silaturahmi, Makan Bersama, Ramah Tamah</p>
+        </div>
+      </div>
+
+      <a
+        href="https://maps.google.com/?q=Desa+Koto+Agung+Jujun+Kerinci"
+        target="_blank"
+        class="btn-action"
+      >
+        <i class="fa-solid fa-map-location-dot"></i> Buka Petunjuk Lokasi
+        (Google Maps)
+      </a>
+
+      <div class="rsvp-form">
+        <h3>Konfirmasi Kehadiran (RSVP)</h3>
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label>Nama Anda</label>
+            <input type="text" placeholder="Masukkan nama lengkap" required />
+          </div>
+          <div class="form-group">
+            <label>Kehadiran</label>
+            <select>
+              <option>Hadir</option>
+              <option>Masih Ragu</option>
+              <option>Tidak Bisa Hadir</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Tamu</label>
+            <input type="number" min="1" max="10" value="1" />
+          </div>
+          <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
+        </form>
+      </div>
+
+      <footer>
+        <p><strong>KENDURI SKO DESA KOTO AGUNG, JUJUN</strong></p>
+        <p style="margin-top: 5px">
+          Sabtu, 26 Desember 2026 • Kabupaten Kerinci, Jambi
+        </p>
+        <p style="margin-top: 10px; opacity: 0.7">
+          Merajut Silaturahmi, Melestarikan Adat, Menguatkan Keluarga
+        </p>
+      </footer>
+    </div>
+
+    <div class="floating-music-btn" onclick="toggleMusic()">
+      <i class="fa-solid fa-play" id="floatMusicIcon"></i>
+    </div>
+
+    <script>
+      const music = document.getElementById("bgMusic");
+      let isPlaying = false;
+
+      function openInvitation() {
+        const welcome = document.getElementById("welcomeScreen");
+        welcome.style.opacity = "0";
+        setTimeout(() => {
+          welcome.style.display = "none";
+        }, 800);
+
+        music
+          .play()
+          .then(() => {
+            isPlaying = true;
+            updateMusicUI(true);
+          })
+          .catch((e) => {
+            console.log("Audio belum bisa diputar:", e);
+          });
+      }
+
+      function toggleMusic() {
+        if (isPlaying) {
+          music.pause();
+          isPlaying = false;
+          updateMusicUI(false);
+        } else {
+          music.play();
+          isPlaying = true;
+          updateMusicUI(true);
+        }
+      }
+
+      function updateMusicUI(playing) {
+        const playIcon = document.getElementById("playIcon");
+        const floatIcon = document.getElementById("floatMusicIcon");
+        const discIcon = document.getElementById("discIcon");
+
+        if (playing) {
+          playIcon.className = "fa-solid fa-pause";
+          floatIcon.className = "fa-solid fa-pause";
+          discIcon.classList.add("fa-spin");
+        } else {
+          playIcon.className = "fa-solid fa-play";
+          floatIcon.className = "fa-solid fa-play";
+          discIcon.classList.remove("fa-spin");
+        }
+      }
+
+      const targetDate = new Date("Dec 26, 2026 10:00:00").getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+          document.getElementById("days").innerText = "00";
+          document.getElementById("hours").innerText = "00";
+          document.getElementById("minutes").innerText = "00";
+          document.getElementById("seconds").innerText = "00";
+          return;
+        }
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+        document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+        document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+        document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+      }
+
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      document
+        .getElementById("rsvpForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Terima kasih! Konfirmasi kehadiran Anda telah tersimpan.");
+        });
+    </script>
+  </body>
+</html>
